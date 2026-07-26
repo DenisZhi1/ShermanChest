@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Сундучок Шермана</title>
+<title>Свиток Шермана — карта острова</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Quicksand:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Hachi+Maru+Pop&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Pirata+One&family=Quicksand:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Hachi+Maru+Pop&display=swap" rel="stylesheet">
 <style>
 :root{
   --wood:#3a2616;
@@ -133,29 +133,78 @@ body.state-lock #lockScreen{display:flex}
 #openedScreen{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;
   padding:24px;flex-direction:column}
 body.state-opened #openedScreen{display:flex}
-.opened-chest{width:440px;max-width:88vw;display:block;animation:bob 4s ease-in-out infinite}
+.opened-chest{width:520px;max-width:88vw;display:block;animation:bob 4s ease-in-out infinite;filter:drop-shadow(0 28px 28px rgba(0,0,0,.45))}
+.opened-status{margin-top:-56px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;
+  color:var(--gold-light);text-transform:uppercase;text-shadow:0 0 18px rgba(217,165,54,.8);
+  animation:statusIn .6s .25s both}
+@keyframes statusIn{from{opacity:0;transform:translateY(8px)}to{opacity:.9;transform:none}}
 
 /* LETTER overlay */
 #letterWrap{position:fixed;inset:0;z-index:25;display:none;align-items:center;justify-content:center;
-  padding:16px;background:rgba(5,18,22,.55);backdrop-filter:blur(3px)}
+  padding:16px;background:radial-gradient(circle at 50% 45%,rgba(19,75,86,.18),rgba(3,13,17,.76));backdrop-filter:blur(4px)}
 #letterWrap.show{display:flex;animation:fade .4s both}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-.letter-inner{position:relative;max-width:598px;width:100%;animation:letterIn .6s cubic-bezier(.2,1.3,.4,1) both}
+.letter-inner{position:relative;width:min(680px,94vw,94vh);max-height:94vh;animation:letterIn .7s cubic-bezier(.2,1.3,.4,1) both;
+  filter:drop-shadow(0 28px 45px rgba(0,0,0,.52))}
 @keyframes letterIn{from{opacity:0;transform:translateY(40px) scale(.9) rotate(-2deg)}to{opacity:1;transform:none}}
-.letter-img{width:100%;display:block}
-.letter-text{position:absolute;top:14%;left:12%;right:12%;bottom:20%;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
-.phrase-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;
-  text-transform:uppercase;color:#9a7333;margin-bottom:4px}
-.phrase{font-family:'Pirata One',cursive;font-size:clamp(22px,4.5vw,36px);line-height:1.15;
-  color:#7a2e12;text-shadow:0 1px 0 rgba(255,255,255,.35)}
-.urgent-label{font-size:clamp(11px,2vw,14px);font-weight:600;color:var(--ink);line-height:1.5}
-.urgent-label b{color:#a8350f}
-.clock{font-family:'JetBrains Mono',monospace;color:#8a5a1c;font-size:13px;margin-top:4px}
+.letter-img{width:100%;max-height:94vh;display:block;object-fit:contain}
+.scroll-console{position:absolute;top:19.5%;left:19.5%;right:19.5%;padding:11px 13px 10px;
+  border:1px solid rgba(49,204,255,.65);border-radius:9px;background:linear-gradient(145deg,rgba(2,25,47,.94),rgba(3,48,72,.91));
+  box-shadow:0 0 0 1px rgba(92,224,255,.09) inset,0 0 18px rgba(24,161,207,.22),0 8px 18px rgba(0,20,36,.2);
+  font-family:'JetBrains Mono',monospace;color:#62e4ff;opacity:0;transform:translateY(-6px);pointer-events:none;
+  transition:opacity .35s,transform .35s}
+.scroll-console.show{opacity:1;transform:none}
+.scroll-console.swapping{opacity:0;transform:translateY(-5px)}
+.scan-title{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  text-shadow:0 0 9px rgba(72,215,255,.72)}
+.scan-pulse{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#5ae7ff;box-shadow:0 0 10px #5ae7ff;
+  animation:diagPulse .85s ease-in-out infinite}
+@keyframes diagPulse{50%{opacity:.35;transform:scale(.72)}}
+.scan-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:7px;font-size:8px;
+  letter-spacing:.06em;color:#86c6d5;text-transform:uppercase}
+.scan-meta b{font-weight:700;color:#ffe27d;text-shadow:0 0 7px rgba(255,207,73,.35)}
+.scan-track{height:4px;margin-top:8px;border-radius:4px;background:rgba(126,221,244,.13);overflow:hidden;
+  box-shadow:0 0 0 1px rgba(64,192,228,.1) inset}
+.scan-fill{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#127cae,#43d5ff,#77f0ff);
+  box-shadow:0 0 10px rgba(75,220,255,.86)}
+.letter-text{position:absolute;top:31%;left:22%;right:22%;bottom:21%;
+  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:7px;text-align:left;
+  opacity:0;transform:translateY(7px);transition:opacity .42s,transform .42s}
+.letter-text.decrypting{opacity:1;transform:none}
+.lore-note{font-family:'Bad Script',cursive;font-size:clamp(14px,2.2vw,17px);line-height:1.08;
+  color:#3d2113;text-shadow:.35px 0 0 #3d2113,0 .35px 0 #3d2113,0 1px 0 rgba(255,255,255,.2);
+  white-space:pre-line;padding:0 5px}
+.lore-note.writing::after{content:'\2758';display:inline-block;margin-left:2px;color:#6f421e;
+  font-family:serif;font-size:.56em;animation:inkBlink .7s steps(1) infinite}
+@keyframes inkBlink{50%{opacity:0}}
+.map-link{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding:9px 11px;
+  border:1px solid rgba(64,211,255,.68);border-radius:7px;color:#72e8ff;text-decoration:none;font-family:'JetBrains Mono',monospace;
+  font-weight:700;font-size:8px;letter-spacing:.07em;text-transform:uppercase;background:linear-gradient(145deg,rgba(2,34,60,.92),rgba(4,69,94,.88));
+  box-shadow:0 0 13px rgba(24,169,220,.27),0 0 0 1px rgba(132,235,255,.08) inset;text-shadow:0 0 7px rgba(76,221,255,.48);
+  opacity:0;transform:translateY(5px);pointer-events:none;transition:opacity .35s,transform .35s,background .2s}
+.map-link.ready{opacity:1;transform:none;pointer-events:auto}
+.map-link:hover{background:linear-gradient(145deg,rgba(3,49,80,.95),rgba(5,87,112,.92))}.map-link span{font-size:15px;line-height:.7}
 
-.coin-img{position:absolute;bottom:-4%;right:-2%;width:22%;animation:coinLand .6s .5s cubic-bezier(.2,1.4,.4,1) both, coinSway 3s 1.2s ease-in-out infinite}
+.coin-img{position:absolute;bottom:-1%;right:1%;width:18%;transition:filter .35s;
+  animation:coinLand .6s .5s cubic-bezier(.2,1.4,.4,1) both,coinSway 3s 1.2s ease-in-out infinite}
+.coin-img.module-scan{animation:coinLand .6s cubic-bezier(.2,1.4,.4,1) both,coinSway 3s ease-in-out infinite,medallionScan .72s ease-in-out infinite}
+.coin-img.module-verified{filter:drop-shadow(0 0 7px rgba(70,220,255,.9)) drop-shadow(0 0 17px rgba(26,152,210,.72))}
 @keyframes coinLand{from{opacity:0;transform:translateY(-30px) scale(.6)}to{opacity:1;transform:none}}
 @keyframes coinSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-3px)}}
+@keyframes medallionScan{0%,100%{filter:drop-shadow(0 0 4px rgba(68,218,255,.45))}50%{filter:drop-shadow(0 0 12px rgba(91,231,255,1)) drop-shadow(0 0 25px rgba(22,146,211,.85))}}
+body.route-transition::after{content:'';position:fixed;inset:0;z-index:200;pointer-events:none;
+  background:linear-gradient(180deg,transparent 0%,rgba(95,224,255,.22) 43%,#baf6ff 50%,rgba(43,196,255,.22) 57%,#061b22 100%);
+  transform:translateY(-110%);animation:routeScan .78s cubic-bezier(.5,0,.3,1) forwards}
+@keyframes routeScan{55%{transform:translateY(0)}100%{transform:translateY(0);background:#061b22}}
+@media(max-width:520px){
+  .opened-status{margin-top:-34px;font-size:8px}.letter-inner{width:min(94vw,94vh)}
+  .scroll-console{top:18.5%;left:17.5%;right:17.5%;padding:7px 8px 6px}.scan-title{font-size:6px}.scan-meta{font-size:5px;margin-top:4px}.scan-track{margin-top:5px;height:3px}
+  .letter-text{top:29%;left:18%;right:18%;bottom:20%;gap:3px}
+  .lore-note{font-size:clamp(10px,3vw,12px);line-height:1.04;padding:0 2px}.map-link{font-size:6px;padding:6px 7px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
@@ -169,7 +218,7 @@ body.state-opened #openedScreen{display:flex}
 <!-- LOADING -->
 <div id="loading">
   <img class="load-logo" src="assets/Logo.png" alt="">
-  <div class="load-text">Загружаем сокровища...</div>
+  <div class="load-text">Разворачиваем второй свиток...</div>
   <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
   <div class="load-pct" id="progPct">0%</div>
 </div>
@@ -212,17 +261,21 @@ body.state-opened #openedScreen{display:flex}
 <!-- OPENED -->
 <div id="openedScreen">
   <img class="opened-chest" id="openedImg" alt="Открытый сундук">
+  <p class="opened-status">Сундук Шермана открыт · найден второй свиток</p>
 </div>
 <div id="letterWrap">
   <div class="letter-inner">
-    <img class="letter-img" id="letterImg" alt="Письмо">
-    <div class="letter-text">
-      <p class="phrase-label">Секретная фраза:</p>
-      <p class="phrase" id="phrase">···</p>
-      <div class="urgent-label">Отправь фразу <b>Денису</b> как можно быстрее —<br>сокровище достанется самому шустрому!</div>
-      <div class="clock" id="clock"></div>
+    <img class="letter-img" id="letterImg" alt="Свиток Шермана">
+    <div class="scroll-console" id="scrollConsole" role="status" aria-live="polite">
+      <div class="scan-title"><span class="scan-pulse"></span><span id="scanTitle">FELINE MODULE DETECTED</span></div>
+      <div class="scan-meta"><span id="scanLabel">СКАНИРОВАНИЕ МЕДАЛЬОНА</span><b id="scanValue">ОЖИДАНИЕ</b></div>
+      <div class="scan-track"><i class="scan-fill" id="scanFill"></i></div>
     </div>
-    <img class="coin-img" id="coinImg" alt="Монета">
+    <div class="letter-text" id="letterText">
+      <p class="lore-note writing" id="loreNote"></p>
+      <a class="map-link" id="mapLink" href="https://ancient-bot--ai-vibe2026.europe-west4.hosted.app/map">Развернуть карту острова <span>→</span></a>
+    </div>
+    <img class="coin-img" id="coinImg" alt="Монета, найденная в сундуке">
   </div>
 </div>
 
@@ -289,7 +342,7 @@ Promise.all([
 ]).then(function(){
   setTimeout(function(){
     loadEl.classList.add('fade-out');
-    setTimeout(function(){loadEl.style.display='none';setState('intro');},500);
+    setTimeout(function(){loadEl.style.display='none';startPrologue();},500);
   },200);
 });
 
@@ -297,6 +350,115 @@ Promise.all([
 function setState(s){
   document.body.className='state-'+s;
 }
+
+// ---- SECOND SCROLL / ISLAND PROLOGUE ----
+var MAP_URL='https://ancient-bot--ai-vibe2026.europe-west4.hosted.app/map';
+var LORE_NOTE='Тому, кто нашёл этот свиток.\n\nПосле Ночи погасших маяков единый маршрут был утрачен. Мы разделили его на семь отметок и спрятали карту в сундуке у старой лагуны.\n\nКаждая зона хранит часть сигнала. Соедините их — и путь восстановится.\n\nЕсли чернила ожили, протокол доступа всё ещё действует. Следуйте за голубым светом.\n\n17-ый день экспедиции\nКапитан Первой Экспедиции';
+var PROLOGUE_TIMING={
+  chestReveal:2000,
+  scrollPause:1200,
+  moduleScan:4500,
+  signatureHold:3200,
+  stageSwap:800,
+  letter:38,
+  letterNewline:150,
+  letterPunctuation:190,
+  buttonReveal:1200
+};
+var prologueStarted=false;
+
+function startPrologue(){
+  if(prologueStarted) return;
+  prologueStarted=true;
+  setState('opened');
+  setTimeout(showPrologueLetter,PROLOGUE_TIMING.chestReveal);
+}
+
+function showPrologueLetter(){
+  var wrap=document.getElementById('letterWrap');
+  var note=document.getElementById('loreNote');
+  wrap.classList.add('show');
+  note.setAttribute('aria-label',LORE_NOTE);
+  setTimeout(startModuleScan,PROLOGUE_TIMING.scrollPause);
+}
+
+function isReducedMotion(){
+  return window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function setScanStage(title,label,value){
+  document.getElementById('scanTitle').textContent=title;
+  document.getElementById('scanLabel').textContent=label;
+  document.getElementById('scanValue').textContent=value;
+}
+
+function startModuleScan(){
+  var consoleEl=document.getElementById('scrollConsole');
+  var fill=document.getElementById('scanFill');
+  var coin=document.getElementById('coinImg');
+  var scanMs=isReducedMotion()?80:PROLOGUE_TIMING.moduleScan;
+  setScanStage('FELINE MODULE DETECTED','СКАНИРОВАНИЕ МЕДАЛЬОНА','В ПРОЦЕССЕ');
+  consoleEl.classList.add('show');
+  coin.classList.add('module-scan');
+  fill.style.transition='none';fill.style.width='0%';void fill.offsetWidth;
+  fill.style.transition='width '+scanMs+'ms linear';fill.style.width='100%';
+  setTimeout(function(){
+    setScanStage('FELINE MODULE DETECTED','СИГНАТУРА','SHERMAN');
+    coin.classList.remove('module-scan');coin.classList.add('module-verified');
+    setTimeout(startDecryption,isReducedMotion()?80:PROLOGUE_TIMING.signatureHold);
+  },scanMs);
+}
+
+function startDecryption(){
+  var consoleEl=document.getElementById('scrollConsole');
+  var fill=document.getElementById('scanFill');
+  var textWrap=document.getElementById('letterText');
+  consoleEl.classList.add('swapping');
+  setTimeout(function(){
+    setScanStage('ЗАПУЩЕН ПРОТОКОЛ ДЕШИФРОВАНИЯ','АРХИВ ПЕРВОЙ ЭКСПЕДИЦИИ','0%');
+    fill.style.transition='none';fill.style.width='0%';void fill.offsetWidth;
+    fill.style.transition='width .12s linear';
+    consoleEl.classList.remove('swapping');
+    textWrap.classList.add('decrypting');
+    typeLore(LORE_NOTE,document.getElementById('loreNote'),function(progress){
+      var percent=Math.round(progress*100);
+      fill.style.width=percent+'%';
+      document.getElementById('scanValue').textContent=percent+'%';
+    },finishDecryption);
+  },isReducedMotion()?20:PROLOGUE_TIMING.stageSwap);
+}
+
+function typeLore(text,el,onProgress,doneTyping){
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    el.textContent=text;el.classList.remove('writing');onProgress(1);doneTyping();return;
+  }
+  var i=0;
+  function writeNext(){
+    i++;
+    el.textContent=text.slice(0,i);
+    onProgress(i/text.length);
+    if(i<text.length){
+      var ch=text.charAt(i-1);
+      setTimeout(writeNext,ch==='\n'?PROLOGUE_TIMING.letterNewline:(/[.!?]/.test(ch)?PROLOGUE_TIMING.letterPunctuation:PROLOGUE_TIMING.letter));
+    }else{
+      el.classList.remove('writing');
+      doneTyping();
+    }
+  }
+  writeNext();
+}
+
+function finishDecryption(){
+  setScanStage('ДЕШИФРОВАНИЕ ЗАВЕРШЕНО','МАРШРУТ ЭКСПЕДИЦИИ','ВОССТАНОВЛЕН');
+  document.getElementById('scanFill').style.width='100%';
+  setTimeout(function(){document.getElementById('mapLink').classList.add('ready');},isReducedMotion()?20:PROLOGUE_TIMING.buttonReveal);
+}
+
+document.getElementById('mapLink').addEventListener('click',function(event){
+  event.preventDefault();
+  document.body.classList.add('route-transition');
+  setTimeout(function(){window.location.assign(MAP_URL);},720);
+});
 
 // ---- INTRO ----
 var introEl=document.getElementById('intro');
@@ -460,13 +622,7 @@ openBtn.addEventListener('click',function(){
     chestImg.style.transition='opacity .35s';
     chestImg.style.opacity='0';
     setTimeout(function(){
-      setState('opened');
-      setTimeout(function(){
-        var phrase=reveal(parseInt(code,10));
-        document.getElementById('phrase').textContent=phrase;
-        document.getElementById('letterWrap').classList.add('show');
-        startClock();
-      },2000);
+      startPrologue();
     },350);
   } else {
     registerFail();
@@ -480,14 +636,6 @@ openBtn.addEventListener('click',function(){
     chestWrap.classList.remove('shake');void chestWrap.offsetWidth;chestWrap.classList.add('shake');
   }
 });
-
-function startClock(){
-  var el=document.getElementById('clock'),t=0;
-  setInterval(function(){t++;
-    var m=String(Math.floor(t/60)).padStart(2,'0'),s=String(t%60).padStart(2,'0');
-    el.textContent='⚓ время идёт: '+m+':'+s;
-  },1000);
-}
 
 })();
 </script>
